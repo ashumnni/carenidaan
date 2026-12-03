@@ -260,6 +260,8 @@ ${LANGS.filter((x) => x.code !== 'hinglish').map((x) => `    <xhtml:link rel="al
   writeOut('_headers', headersTxt);
 
   const vercelJson = {
+    buildCommand: 'npm run build',
+    outputDirectory: 'dist',
     cleanUrls: true,
     trailingSlash: true,
     headers: [
