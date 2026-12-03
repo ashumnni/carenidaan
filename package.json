@@ -1,0 +1,13 @@
+{
+  "name": "carenidaan-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Carenidaan.ai (CareOS) multi-page static website in English, Hindi and Hinglish",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "serve": "node scripts/serve.js",
+    "check": "node scripts/check.js",
+    "add-role": "node scripts/add-role.js"
+  }
+}

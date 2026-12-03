@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareOS Launch Advertisement Templates — Carenidaan.ai</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
+<style>
+  :root {
+    --forest: #1F3D33;
+    --teal: #0F766E;
+    --sage: #7FA487;
+    --sage-soft: #CFDCCB;
+    --cream: #F5F2E9;
+    --sand: #EBE6D6;
+    --coral: #D9543A;
+    --surface: #FBFAF6;
+    --border: #D6CFBA;
+    --font-head: "Sora", "Noto Sans Devanagari", system-ui, sans-serif;
+    --font-body: "DM Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--forest);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    padding: 2rem clamp(1rem, 3vw, 3rem) 4rem;
+  }
+  .toolbar {
+    max-width: 78rem;
+    margin: 0 auto 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .toolbar h1 { font-family: var(--font-head); font-size: 1.5rem; margin: 0 0 .25rem; }
+  .toolbar p { margin: 0; color: #4A5D54; font-size: .95rem; }
+  .lang-pills { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .pill-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--forest);
+    font: inherit;
+    font-weight: 600;
+    font-size: .9rem;
+    padding: .45rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .pill-btn[aria-pressed="true"] { background: var(--forest); color: var(--cream); border-color: var(--forest); }
+
+  .canvas-grid {
+    max-width: 78rem;
+    margin: 0 auto;
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    align-items: start;
+  }
+  .template-block { display: grid; gap: .75rem; }
+  .template-label { font-family: var(--font-head); font-size: .88rem; font-weight: 600; color: #4A5D54; text-transform: uppercase; letter-spacing: .06em; }
+
+  /* Shared brand lockup inside ads */
+  .ad-brand { display: inline-flex; align-items: center; gap: .45rem; }
+  .ad-wordmark { font-family: var(--font-head); font-weight: 600; font-size: 1.05rem; letter-spacing: -0.02em; }
+  .ad-wordmark .w-n { color: var(--teal); }
+  .ad-wordmark .w-ai { opacity: .75; }
+  .idot { position: relative; display: inline-block; }
+  .idot::after { content: ""; position: absolute; left: 50%; top: 0.02em; width: 0.21em; height: 0.21em; border-radius: 50%; background: var(--coral); transform: translateX(-50%); }
+  .ad-badge {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .28rem .75rem; border-radius: 999px;
+    background: #E3EBDF; color: #24493C;
+    font-size: .78rem; font-weight: 700;
+  }
+  .ad-badge::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--coral); }
+  .ad-cta {
+    display: inline-block;
+    background: var(--forest); color: var(--cream);
+    padding: .6rem 1.2rem; border-radius: 999px;
+    font-weight: 700; font-size: .9rem; text-decoration: none;
+  }
+  .ad-fine { font-size: .72rem; opacity: .82; margin: 0; }
+
+  /* 1. Square 1:1 Feed Post */
+  .ad-square {
+    aspect-ratio: 1 / 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 30px rgb(31 61 51 / 8%);
+    overflow: hidden;
+  }
+  .ad-square h2 { font-family: var(--font-head); font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.15; margin: .7rem 0 .45rem; }
+  .ad-square .ad-img { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); max-height: 11.5rem; }
+  .ad-square .ad-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ad-square-foot { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; }
+
+  /* 2. Story 9:16 */
+  .ad-story {
+    width: min(100%, 21.5rem);
+    aspect-ratio: 9 / 16;
+    background: var(--forest);
+    color: var(--cream);
+    border-radius: 28px;
+    padding: 1.8rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 32px rgb(31 61 51 / 16%);
+    position: relative;
+    overflow: hidden;
+  }
+  .ad-story .ad-wordmark .w-n { color: #9BD3C8; }
+  .ad-story h2 { font-family: var(--font-head); font-size: 1.65rem; line-height: 1.18; margin: 1rem 0 .6rem; }
+  .ad-story-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+  .ad-story-list li { background: rgb(245 242 233 / 9%); border: 1px solid rgb(245 242 233 / 16%); border-radius: 14px; padding: .65rem .85rem; font-size: .92rem; font-weight: 500; }
+  .ad-story .ad-cta { background: var(--cream); color: var(--forest); text-align: center; width: 100%; }
+
+  /* 3. Landscape 16:9 Banner */
+  .ad-wide {
+    grid-column: 1 / -1;
+    background: var(--sand);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+    align-items: center;
+    box-shadow: 0 10px 30px rgb(31 61 51 / 8%);
+  }
+  @media (min-width: 54em) { .ad-wide { grid-template-columns: 1.15fr .95fr; } }
+  .ad-wide h2 { font-family: var(--font-head); font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.15; margin: .8rem 0 .6rem; }
+  .ad-wide .ad-img { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); }
+  .ad-wide .ad-img img { width: 100%; height: auto; display: block; }
+
+  /* 4. Partner Outreach Card */
+  .ad-partner {
+    background: var(--teal);
+    color: var(--cream);
+    border-radius: 24px;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    box-shadow: 0 10px 30px rgb(15 118 110 / 18%);
+  }
+  .ad-partner .ad-wordmark .w-n { color: #D7F5EE; }
+  .ad-partner h2 { font-family: var(--font-head); font-size: 1.55rem; line-height: 1.2; margin: .5rem 0; }
+  .ad-partner .ad-cta { background: var(--cream); color: var(--forest); }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <h1>CareOS — Launching Soon Advertisement Templates</h1>
+      <p>Switch language below, screenshot any card, or copy the text from <code>AD_TEMPLATES.md</code>.</p>
+    </div>
+    <div class="lang-pills" role="group" aria-label="Template language">
+      <button type="button" class="pill-btn" data-ad-lang="en" aria-pressed="true">English</button>
+      <button type="button" class="pill-btn" data-ad-lang="hi" aria-pressed="false">हिन्दी</button>
+      <button type="button" class="pill-btn" data-ad-lang="hinglish" aria-pressed="false">Hinglish</button>
+    </div>
+  </div>
+
+  <div class="canvas-grid">
+    <!-- 1. Square Feed Post -->
+    <div class="template-block">
+      <span class="template-label">1 · Instagram / LinkedIn Feed (1:1)</span>
+      <article class="ad-square">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;">
+            <span class="ad-brand">
+              <svg viewBox="0 0 72 60" width="30" height="25" aria-hidden="true"><path d="M32 54C13 42 6 31 6 20.5 6 12.5 12 6.5 19.5 6.5c5.2 0 9.6 2.8 12.5 7.3 2.9-4.5 7.3-7.3 12.5-7.3C52 6.5 58 12.5 58 20.5 58 31 51 42 32 54Z" fill="none" stroke="#1F3D33" stroke-width="4.2" stroke-linejoin="round"/><path d="M2 31h15l4-7 5 14 6-22 5.5 26 4-11H62" fill="none" stroke="#0F766E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="67" cy="31" r="4.5" fill="#D9543A"/></svg>
+              <span class="ad-wordmark">care<span class="w-n">n<span class="idot">ı</span>daan</span><span class="w-ai">.ai</span></span>
+            </span>
+            <span class="ad-badge" data-k="badge">Launching soon</span>
+          </div>
+          <h2 data-k="sqTitle">The right care, without the scramble.</h2>
+          <p style="margin:0;color:#4A5D54;font-size:.92rem;" data-k="sqSub">Doctors, SOS, ambulances, hospitals &amp; lab tests in one calm app for Indian families.</p>
+        </div>
+        <div class="ad-img">
+          <img src="/assets/img/hero-family.jpg" alt="CareOS illustration">
+        </div>
+        <div>
+          <div class="ad-square-foot">
+            <span class="ad-cta" data-k="cta">Join early access →</span>
+            <strong style="font-size:.9rem;">carenidaan.ai</strong>
+          </div>
+          <p class="ad-fine" style="margin-top:.55rem;" data-k="disclaimer">CareOS does not replace a doctor. In an emergency, call 112.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- 2. Story 9:16 -->
+    <div class="template-block">
+      <span class="template-label">2 · Instagram Story / WhatsApp Status (9:16)</span>
+      <article class="ad-story">
+        <div>
+          <span class="ad-brand">
+            <svg viewBox="0 0 72 60" width="28" height="23" aria-hidden="true"><path d="M32 54C13 42 6 31 6 20.5 6 12.5 12 6.5 19.5 6.5c5.2 0 9.6 2.8 12.5 7.3 2.9-4.5 7.3-7.3 12.5-7.3C52 6.5 58 12.5 58 20.5 58 31 51 42 32 54Z" fill="none" stroke="#F5F2E9" stroke-width="4.2" stroke-linejoin="round"/><path d="M2 31h15l4-7 5 14 6-22 5.5 26 4-11H62" fill="none" stroke="#9BD3C8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="67" cy="31" r="4.5" fill="#D9543A"/></svg>
+            <span class="ad-wordmark">care<span class="w-n">n<span class="idot">ı</span>daan</span><span class="w-ai">.ai</span></span>
+          </span>
+          <h2 data-k="stTitle">CareOS is coming soon to India.</h2>
+          <p style="margin:0 0 1rem;opacity:.88;font-size:.95rem;" data-k="stSub">One calm app when someone at home needs care:</p>
+          <ul class="ad-story-list">
+            <li data-k="st1">Find a doctor (clinic, video, home visit)</li>
+            <li data-k="st2">Emergency SOS + 112 quick path</li>
+            <li data-k="st3">Ambulance &amp; hospital readiness</li>
+            <li data-k="st4">Consent-first records in 20+ languages</li>
+          </ul>
+        </div>
+        <div>
+          <span class="ad-cta" data-k="cta">Join early access →</span>
+          <p class="ad-fine" style="margin-top:.65rem;text-align:center;" data-k="disclaimer">CareOS does not replace a doctor. In an emergency, call 112.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- 3. Partner Card -->
+    <div class="template-block">
+      <span class="template-label">3 · Partner Outreach (Doctors, Hospitals &amp; Ambulances)</span>
+      <article class="ad-partner">
+        <div>
+          <span class="ad-badge" style="background:rgb(245 242 233 / 16%);color:#F5F2E9;" data-k="pBadge">Pilot city: coming soon</span>
+          <h2 data-k="pTitle">Partner with CareOS before our first pilot.</h2>
+          <p style="margin:0;opacity:.92;font-size:.96rem;" data-k="pBody">Receive verified patient requests with consent-based summaries and advance hospital notice — without the phone tag.</p>
+        </div>
+        <div>
+          <span class="ad-cta" data-k="pCta">Book a 30-min call (IST) →</span>
+          <p class="ad-fine" style="margin-top:.65rem;">carenidaan.ai/partners · partners@carenidaan.ai</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- 4. Wide Landscape Banner -->
+    <div class="template-block" style="grid-column:1/-1;">
+      <span class="template-label">4 · LinkedIn / X / Web Launch Banner (16:9)</span>
+      <article class="ad-wide">
+        <div>
+          <span class="ad-badge" data-k="badge">Launching soon</span>
+          <h2 data-k="wTitle">CareOS by Carenidaan.ai — Healthcare coordination for India</h2>
+          <p style="margin:0 0 1.25rem;color:#4A5D54;font-size:1.05rem;" data-k="wSub">Connecting doctors, emergency SOS, ambulances, hospitals, lab tests and medicines in Hindi, Hinglish, English &amp; 20 Indian languages.</p>
+          <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;">
+            <span class="ad-cta" data-k="cta">Join early access →</span>
+            <span style="font-size:.9rem;font-weight:600;">carenidaan.ai</span>
+          </div>
+          <p class="ad-fine" style="margin-top:.9rem;" data-k="disclaimer">CareOS does not replace a doctor. In an emergency, call 112.</p>
+        </div>
+        <div class="ad-img">
+          <img src="/assets/img/hero-family.jpg" alt="CareOS illustration">
+        </div>
+      </article>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const COPY = {
+    en: {
+      badge: 'Launching soon · Pilot city',
+      sqTitle: 'The right care, without the scramble.',
+      sqSub: 'Doctors, SOS, ambulances, hospitals & lab tests in one calm app for Indian families.',
+      stTitle: 'CareOS is coming soon to India.',
+      stSub: 'One calm app when someone at home needs care:',
+      st1: 'Find a doctor (clinic, video, home visit)',
+      st2: 'Emergency SOS + 112 quick path',
+      st3: 'Ambulance & hospital readiness',
+      st4: 'Consent-first records in 20+ languages',
+      pBadge: 'Pilot city: coming soon',
+      pTitle: 'Partner with CareOS before our first pilot.',
+      pBody: 'Receive verified patient requests with consent-based summaries and advance hospital notice — without the phone tag.',
+      pCta: 'Book a 30-min call (IST) →',
+      wTitle: 'CareOS by Carenidaan.ai — Healthcare coordination for India',
+      wSub: 'Connecting doctors, emergency SOS, ambulances, hospitals, lab tests and medicines in Hindi, Hinglish, English & 20 Indian languages.',
+      cta: 'Join early access →',
+      disclaimer: 'CareOS does not replace a doctor. In an emergency, call 112.',
+    },
+    hi: {
+      badge: 'जल्द आ रहा है · पायलट शहर',
+      sqTitle: 'सही इलाज, बिना भाग-दौड़ के।',
+      sqSub: 'भारतीय परिवारों के लिए डॉक्टर, SOS, एम्बुलेंस, हॉस्पिटल और टेस्ट एक शांत ऐप में।',
+      stTitle: 'CareOS जल्द भारत में आ रहा है।',
+      stSub: 'जब घर में किसी को देखभाल चाहिए, तब एक भरोसेमंद ऐप:',
+      st1: 'डॉक्टर खोजें (क्लिनिक, वीडियो, होम विज़िट)',
+      st2: 'इमरजेंसी SOS + 112 का सीधा रास्ता',
+      st3: 'एम्बुलेंस और हॉस्पिटल की तैयारी',
+      st4: 'सहमति-आधारित रिकॉर्ड, 20+ भाषाओं में',
+      pBadge: 'पायलट शहर: जल्द आ रहा है',
+      pTitle: 'पहले पायलट से पहले CareOS से जुड़ें।',
+      pBody: 'सहमति के साथ मरीज़ का स्पष्ट सारांश और समय से पहले हॉस्पिटल सूचना पाएँ।',
+      pCta: '30 मिनट की कॉल बुक करें (IST) →',
+      wTitle: 'Carenidaan.ai का CareOS — भारत के लिए स्वास्थ्य सेवा तालमेल',
+      wSub: 'डॉक्टर, इमरजेंसी SOS, एम्बुलेंस, हॉस्पिटल, टेस्ट और दवाएँ — हिन्दी, Hinglish, English और 20 भारतीय भाषाओं में।',
+      cta: 'अर्ली एक्सेस से जुड़ें →',
+      disclaimer: 'CareOS डॉक्टर की जगह नहीं लेता। आपातकाल में 112 पर कॉल करें।',
+    },
+    hinglish: {
+      badge: 'Jald aa raha hai · Pilot city',
+      sqTitle: 'Sahi care, bina bhaag-daud ke.',
+      sqSub: 'Indian families ke liye doctors, SOS, ambulance, hospitals aur lab tests ek shaant app mein.',
+      stTitle: 'CareOS jald India mein aa raha hai.',
+      stSub: 'Jab ghar mein kisi ko care chahiye, tab ek bharosemand app:',
+      st1: 'Doctor dhoondhein (clinic, video, home visit)',
+      st2: 'Emergency SOS + 112 ka seedha raasta',
+      st3: 'Ambulance aur hospital readiness',
+      st4: 'Consent-first records, 20+ languages mein',
+      pBadge: 'Pilot city: jald aa raha hai',
+      pTitle: 'Pehle pilot se pehle CareOS ke saath judhein.',
+      pBody: 'Consent ke saath patient summary aur advance hospital notice paayein — bina phone calls ki uljhan ke.',
+      pCta: '30-min call book karein (IST) →',
+      wTitle: 'CareOS by Carenidaan.ai — India ke liye healthcare coordination',
+      wSub: 'Doctors, emergency SOS, ambulance, hospitals, tests aur dawaiyan — Hindi, Hinglish, English aur 20 Indian languages mein.',
+      cta: 'Early access join karein →',
+      disclaimer: 'CareOS doctor ki jagah nahi leta. Emergency mein 112 call karein.',
+    },
+  };
+  const btns = document.querySelectorAll('[data-ad-lang]');
+  const setLang = (code) => {
+    const dict = COPY[code] || COPY.en;
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.adLang === code)));
+    document.querySelectorAll('[data-k]').forEach((el) => {
+      if (dict[el.dataset.k]) el.textContent = dict[el.dataset.k];
+    });
+  };
+  btns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.adLang)));
+})();
+</script>
+</body>
+</html>
