@@ -709,7 +709,7 @@ function careersPage(ctx) {
 
   const initialCount = roleEntries.length === 1 ? c.countOne : fmt(c.count, { n: roleEntries.length });
 
-  const body = `${pageHero(ctx, { eyebrow: c.hero.eyebrow, title: c.hero.title, lead: c.hero.lead })}
+  const body = `${pageHero(ctx, { eyebrow: c.hero.eyebrow, title: c.hero.title, lead: c.hero.lead, badges: [{ text: c.remoteBadge, cls: 'badge--soon' }] })}
 
 <section class="section section--tint">
   <div class="container">
@@ -773,9 +773,10 @@ function careersPage(ctx) {
     <ul class="role-list" id="role-list">${roleItems}</ul>
     <div id="custom-role-detail" class="custom-role-detail" hidden></div>
     <div class="card mt-4" id="roles-empty" hidden><p class="mb-0">${esc(c.none)}</p></div>
-    <div class="callout mt-7">
+      <div class="callout mt-7">
       <h3>${esc(c.general.title)}</h3>
       <p>${fmt(esc(c.general.body), { email: `<a href="mailto:${esc(config.emails.careers)}">${esc(config.emails.careers)}</a>` })}</p>
+      <p class="fine mb-0">${fmt(esc(rl.form.dataNote), { careers: `<a href="mailto:${esc(config.emails.careers)}">${esc(config.emails.careers)}</a>` })}</p>
     </div>
 
     <div class="admin-bar">
@@ -857,6 +858,7 @@ function rolePage(ctx, slug) {
       <div class="form-card" id="apply">
         <h2>${esc(f.title)}</h2>
         <p class="muted">${esc(f.intro)}</p>
+        <p class="fine">${fmt(esc(f.dataNote), { careers: `<a href="mailto:${esc(config.emails.careers)}">${esc(config.emails.careers)}</a>` })}</p>
         <form class="form mt-4" data-form="application" novalidate data-success-title="${esc(f.successTitle)}" data-success-body="${esc(f.successBody)}">
           <input type="hidden" name="role_slug" value="${esc(slug)}">
           <input type="hidden" name="role" value="${esc(r.title)}">
@@ -978,7 +980,7 @@ function contactPage(ctx) {
     ? `<div><dt>${esc(d.phone)}</dt><dd><a href="tel:${esc(config.phone.replace(/\s+/g, ''))}">${esc(config.phone)}</a></dd></div>`
     : '';
 
-  const body = `${pageHero(ctx, { eyebrow: c.hero.eyebrow, title: c.hero.title, lead: c.hero.lead })}
+  const body = `${pageHero(ctx, { eyebrow: c.hero.eyebrow, title: c.hero.title, lead: c.hero.lead, badges: [{ text: c.remoteBadge, cls: 'badge--soon' }] })}
 
 <section class="section section--tint">
   <div class="container split split--top">

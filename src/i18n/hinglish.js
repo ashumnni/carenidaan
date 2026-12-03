@@ -355,9 +355,10 @@ export default {
           { title: 'Safety pehle', body: 'Hum dhyaan se ship karte hain. Patient decisions se judi har cheez ko ek clinician review karta hai.' },
           { title: 'Seedhe aur vinamra', body: 'Hum simple likhte hain, seedha feedback dete hain aur achchhi niyat maante hain.' },
           { title: 'Users ke kareeb', body: 'Har koi patients, doctors ya operators ke saath samay bitata hai.' },
-          { title: 'Flexible', body: '[CONFIRM: remote / hybrid policy, office city, benefits.]' },
+          { title: 'Remote ke liye open', body: 'Engineering, design aur clinical roles ke liye poore India mein remote-first kaam, flexible hours ke saath.' },
         ],
       },
+      remoteBadge: 'Remote ke liye open (India)',
       openTitle: 'Open roles',
       filterLabel: 'Team ke hisaab se roles filter karein',
       all: 'Saari teams',
@@ -406,6 +407,7 @@ export default {
       form: {
         title: 'Is role ke liye apply karein',
         intro: 'Isme lagbhag paanch minute lagte hain. Hum har applicant ko reply karte hain.',
+        dataNote: 'Aapka data kahan save hota hai: live hone par applications aur resumes hamare private recruitment database (Supabase) mein surakshit rakhe jaate hain aur sirf application review ke liye use hote hain. Delete karne ke liye {careers} par email karein.',
         link: 'LinkedIn ya portfolio link',
         resume: 'Resume',
         resumeHint: 'PDF, DOC ya DOCX, 5 MB tak.',
@@ -689,7 +691,7 @@ export default {
     'senior-full-stack-engineer': {
       team: 'engineering',
       title: 'Senior Full-Stack Engineer',
-      location: '[CITY] / Remote (India)',
+      location: 'Remote (India)',
       type: 'Full-time',
       summary: 'CareOS ke core booking aur emergency coordination flows banayein.',
       about: 'Aap reliable services design aur build karenge jo patients, doctors, hospitals aur ambulance partners ko jodti hain. Speed se zyada reliability aur privacy maayne rakhti hai.',
@@ -700,7 +702,7 @@ export default {
     'product-designer': {
       team: 'design',
       title: 'Product Designer',
-      location: '[CITY] / Remote (India)',
+      location: 'Remote (India)',
       type: 'Full-time',
       summary: 'Tanaav mein families ke liye shaant, saaf flows design karein, teen bhashaon mein.',
       about: 'Aap tay karenge ki sabse mushkil pal mein CareOS kaisa lagta hai. Aapka kaam chhote phone par, tez dhoop mein, Hindi, Hinglish aur English mein saaf hona chahiye.',
@@ -711,7 +713,7 @@ export default {
     'clinical-safety-lead': {
       team: 'clinical',
       title: 'Clinical Safety Lead',
-      location: '[CITY] / Hybrid',
+      location: 'Remote / Hybrid (India)',
       type: 'Full-time',
       summary: 'Urgency check aur red-flag rules ki clinical safety ki zimmedaari lein.',
       about: 'Aap ensure karenge ki CareOS hamesha safety ki taraf jhuke. Aap clinical decisions se jude har flow ko review karenge.',

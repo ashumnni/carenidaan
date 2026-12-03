@@ -29,7 +29,7 @@ Every placeholder below is also marked with `[BRACKETS]` or comments in the sour
 - **Blog posts (3 placeholders)**: `[AUTHOR NAME]`, `[ADD A PERSONAL NOTE FROM THE FOUNDERS HERE.]`, `[LINK TO TESTING NOTE WHEN READY]`, `[CONFIRM WITH COUNSEL]`.
 
 ## 5. Careers (`src/i18n/en.js`, `hi.js`, `hinglish.js`)
-- `[CITY]`, `[PILOT CITY]`, and `[CONFIRM: remote / hybrid policy, office city, benefits.]`. Confirm or edit the 4 sample roles under `roles`.
+- `[PILOT CITY]` for City Operations Lead. Confirm or edit the 4 sample roles under `roles` (all other roles are marked open to remote across India).
 
 ## 6. Legal Policies (`src/i18n/en.js`, `hi.js`, `hinglish.js`)
 - **Privacy Policy**: `[REPLACE WITH FINAL POLICY TEXT APPROVED BY YOUR COUNSEL.]` and all `[LEGAL TEXT: ...]` blocks (including DPDP Act 2023 details and Grievance Officer name).

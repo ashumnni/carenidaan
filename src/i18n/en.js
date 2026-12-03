@@ -359,9 +359,10 @@ export default {
           { title: 'Safety first', body: 'We ship carefully. A clinician reviews anything that touches patient decisions.' },
           { title: 'Plain and kind', body: 'We write simply, give direct feedback and assume good intent.' },
           { title: 'Close to users', body: 'Everyone spends time with patients, doctors or operators.' },
-          { title: 'Flexible', body: '[CONFIRM: remote / hybrid policy, office city, benefits.]' },
+          { title: 'Open to remote', body: 'Remote-first across India for engineering, design and clinical roles, with flexible hours and on-ground city teams where needed.' },
         ],
       },
+      remoteBadge: 'Open to remote (India)',
       openTitle: 'Open roles',
       filterLabel: 'Filter roles by team',
       all: 'All teams',
@@ -410,6 +411,7 @@ export default {
       form: {
         title: 'Apply for this role',
         intro: 'It takes about five minutes. We reply to every applicant.',
+        dataNote: 'Where your data is saved: when live, applications and resumes are stored securely in our private recruitment database (Supabase) and used only to review your application. Email {careers} anytime to request deletion.',
         link: 'LinkedIn or portfolio link',
         resume: 'Resume',
         resumeHint: 'PDF, DOC or DOCX, up to 5 MB.',
@@ -695,7 +697,7 @@ export default {
     'senior-full-stack-engineer': {
       team: 'engineering',
       title: 'Senior Full-Stack Engineer',
-      location: '[CITY] / Remote (India)',
+      location: 'Remote (India)',
       type: 'Full-time',
       summary: 'Build the core booking and emergency coordination flows in CareOS.',
       about: 'You will design and build reliable services that connect patients, doctors, hospitals and ambulance partners. Reliability and privacy matter more than speed.',
@@ -706,7 +708,7 @@ export default {
     'product-designer': {
       team: 'design',
       title: 'Product Designer',
-      location: '[CITY] / Remote (India)',
+      location: 'Remote (India)',
       type: 'Full-time',
       summary: 'Design calm, clear flows for families under stress, in three languages.',
       about: 'You will shape how CareOS feels at the hardest moments. Your work must be clear on a small phone, in bright sunlight, in Hindi, Hinglish and English.',
@@ -717,7 +719,7 @@ export default {
     'clinical-safety-lead': {
       team: 'clinical',
       title: 'Clinical Safety Lead',
-      location: '[CITY] / Hybrid',
+      location: 'Remote / Hybrid (India)',
       type: 'Full-time',
       summary: 'Own the clinical safety of the urgency check and red-flag rules.',
       about: 'You will make sure CareOS always errs on the side of safety. You will review every flow that touches clinical decisions.',
